@@ -80,7 +80,7 @@ SQLite Database
 
 ### 1. Clone the Repository
 
-    git clone https://github.com/krish-46-king/event-ticket-booking-system.git
+    git clone https://github.com/nandankrish-39/event-ticket-booking-system.git
     cd event-ticket-booking-system
 
 ### 2. Configure the Backend
