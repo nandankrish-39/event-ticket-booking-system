@@ -1,0 +1,201 @@
+===== EVENTIX BACKEND TEST REPORT =====
+........................../home/codespace/.python/current/lib/python3.14/collections/__init__.py:455: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x71b8bad4f100>
+  result = tuple_new(cls, iterable)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/codespace/.python/current/lib/python3.14/collections/__init__.py:455: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x71b8c1b8f6a0>
+  result = tuple_new(cls, iterable)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/codespace/.python/current/lib/python3.14/collections/__init__.py:455: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x71b8bb6d17b0>
+  result = tuple_new(cls, iterable)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/codespace/.python/current/lib/python3.14/collections/__init__.py:455: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x71b8bb65f4c0>
+  result = tuple_new(cls, iterable)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/codespace/.python/current/lib/python3.14/collections/__init__.py:455: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x71b8bb61fd30>
+  result = tuple_new(cls, iterable)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/codespace/.python/current/lib/python3.14/collections/__init__.py:455: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x71b8bb7623e0>
+  result = tuple_new(cls, iterable)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/codespace/.python/current/lib/python3.14/collections/__init__.py:455: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x71b8ba6fa6b0>
+  result = tuple_new(cls, iterable)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/codespace/.python/current/lib/python3.14/collections/__init__.py:455: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x71b8ba647970>
+  result = tuple_new(cls, iterable)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+                                               [100%]
+=============================== warnings summary ===============================
+.venv/lib/python3.14/site-packages/fastapi/testclient.py:1
+  /workspaces/event-ticket-booking-system/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+tests/test_events.py::test_duplicate_event_code
+  /home/codespace/.python/current/lib/python3.14/annotationlib.py:1137: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x71b8c10af880>
+    ann = getattr(obj, "__annotations__", None)
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_events.py::test_duplicate_event_code
+  /home/codespace/.python/current/lib/python3.14/annotationlib.py:1137: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x71b8ba76c5e0>
+    ann = getattr(obj, "__annotations__", None)
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_events.py::test_duplicate_event_code
+  /home/codespace/.python/current/lib/python3.14/annotationlib.py:1137: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x71b8ba7c48b0>
+    ann = getattr(obj, "__annotations__", None)
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_events.py::test_duplicate_event_code
+  /home/codespace/.python/current/lib/python3.14/annotationlib.py:1137: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x71b8ba7c75b0>
+    ann = getattr(obj, "__annotations__", None)
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_events.py::test_duplicate_event_code
+  /home/codespace/.python/current/lib/python3.14/annotationlib.py:1137: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x71b8ba646c50>
+    ann = getattr(obj, "__annotations__", None)
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_events.py::test_duplicate_event_code
+  /home/codespace/.python/current/lib/python3.14/annotationlib.py:1137: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x71b8ba6a1f30>
+    ann = getattr(obj, "__annotations__", None)
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_events.py::test_duplicate_event_code
+  /home/codespace/.python/current/lib/python3.14/annotationlib.py:1137: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x71b8ba6f9120>
+    ann = getattr(obj, "__annotations__", None)
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_events.py::test_duplicate_event_code
+  /home/codespace/.python/current/lib/python3.14/annotationlib.py:1137: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x71b8bb761b70>
+    ann = getattr(obj, "__annotations__", None)
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_events.py::test_duplicate_event_code
+  /home/codespace/.python/current/lib/python3.14/annotationlib.py:1137: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x71b8bb61c310>
+    ann = getattr(obj, "__annotations__", None)
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_events.py::test_duplicate_event_code
+  /home/codespace/.python/current/lib/python3.14/annotationlib.py:1137: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x71b8bb65d120>
+    ann = getattr(obj, "__annotations__", None)
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_events.py::test_duplicate_event_code
+  /home/codespace/.python/current/lib/python3.14/annotationlib.py:1137: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x71b8bb65e980>
+    ann = getattr(obj, "__annotations__", None)
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_events.py::test_duplicate_event_code
+  /home/codespace/.python/current/lib/python3.14/annotationlib.py:1137: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x71b8bb6d04f0>
+    ann = getattr(obj, "__annotations__", None)
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_events.py::test_duplicate_event_code
+  /home/codespace/.python/current/lib/python3.14/annotationlib.py:1137: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x71b8bb6d2110>
+    ann = getattr(obj, "__annotations__", None)
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_events.py::test_duplicate_event_code
+  /home/codespace/.python/current/lib/python3.14/annotationlib.py:1137: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x71b8bad4c7c0>
+    ann = getattr(obj, "__annotations__", None)
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_events.py::test_duplicate_event_code
+  /home/codespace/.python/current/lib/python3.14/annotationlib.py:1137: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x71b8bad4ec50>
+    ann = getattr(obj, "__annotations__", None)
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_events.py::test_duplicate_event_code
+  /home/codespace/.python/current/lib/python3.14/annotationlib.py:1137: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x71b8bade5300>
+    ann = getattr(obj, "__annotations__", None)
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.14.2-final-0 ________________
+
+Name                  Stmts   Miss  Cover   Missing
+---------------------------------------------------
+backend/__init__.py       0      0   100%
+backend/access.py        28      1    96%   44
+backend/asgi.py           3      3     0%   1-4
+backend/bookings.py      69      3    96%   79, 92, 153
+backend/events.py       111     10    91%   143, 148, 170-173, 176-179, 228, 260, 270, 293
+backend/main.py          46      3    93%   27, 66-67
+backend/security.py       7      0   100%
+---------------------------------------------------
+TOTAL                   264     20    92%
+26 passed, 17 warnings in 10.13s
+===== EVENTIX FRONTEND TEST REPORT =====
+
+> eventix@1.0.0 test
+> vitest run --coverage
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/workspaces/event-ticket-booking-system/frontend[39m
+      [2mCoverage enabled with [22m[33mv8[39m
+
+ [32m✓[39m src/App.admin.test.jsx [2m([22m[2m2 tests[22m[2m)[22m[33m 800[2mms[22m[39m
+   [33m[2m✓[22m[39m allows administrators to manage events[33m 717[2mms[22m[39m
+ [32m✓[39m src/App.test.jsx [2m([22m[2m3 tests[22m[2m)[22m[33m 637[2mms[22m[39m
+ [32m✓[39m src/App.search.test.jsx [2m([22m[2m1 test[22m[2m)[22m[33m 545[2mms[22m[39m
+   [33m[2m✓[22m[39m filters events using the backend search API[33m 543[2mms[22m[39m
+ [32m✓[39m src/BookingDialog.test.jsx [2m([22m[2m6 tests[22m[2m)[22m[32m 275[2mms[22m[39m
+ [32m✓[39m src/App.bookings.test.jsx [2m([22m[2m1 test[22m[2m)[22m[33m 340[2mms[22m[39m
+   [33m[2m✓[22m[39m displays and cancels a customer booking[33m 338[2mms[22m[39m
+ [32m✓[39m src/AuthForm.test.jsx [2m([22m[2m3 tests[22m[2m)[22m[32m 210[2mms[22m[39m
+ [32m✓[39m src/EventCard.test.jsx [2m([22m[2m4 tests[22m[2m)[22m[32m 220[2mms[22m[39m
+ [32m✓[39m src/api.test.js [2m([22m[2m7 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m8 passed[39m[22m[90m (8)[39m
+[2m      Tests [22m [1m[32m27 passed[39m[22m[90m (27)[39m
+[2m   Start at [22m 19:34:58
+[2m   Duration [22m 12.92s[2m (environment 47%, tests 27%, import 23%, worker 2%, transform 1%)[22m
+
+[2mEnvironment [22m [33mjsdom was created 8 times[39m[2m · 5.18s total, 47% of tracked time[22m
+[2m            [22m [2mcreate it once per worker with [22m[33mpool: 'vmThreads'[39m[2m (keeps per-file isolation) or [22m[33misolate: false[39m[2m (shares it across files)[22m
+[2m            [22m [2mlearn more: https://vitest.dev/guide/improving-performance#test-environments[22m
+
+[34m % [39m[2mCoverage report from [22m[33mv8[39m
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |   82.08 |    80.21 |   76.63 |   83.66 |                   
+ ...nDashboard.jsx |   94.64 |    91.66 |   94.73 |   96.22 | 122,264           
+ ...cedFilters.jsx |   79.31 |    73.07 |     100 |   77.77 | 37-38,43-44,53,55 
+ App.jsx           |   74.07 |    78.02 |   69.56 |    73.1 | ...74-398,492-522 
+ AuthForm.jsx      |   81.48 |    70.83 |   66.66 |      88 | 37,70,152         
+ BookingDialog.jsx |      85 |    90.47 |   71.42 |   93.75 | 92                
+ EventCard.jsx     |     100 |    91.66 |     100 |     100 | 30                
+ MyBookings.jsx    |   81.81 |    62.85 |   66.66 |   86.11 | 31,56,78,203-225  
+ api.js            |     100 |      100 |     100 |     100 |                   
+-------------------|---------|----------|---------|---------|-------------------
+
+> eventix@1.0.0 build
+> vite build
+
+vite v8.4.2 building client environment for production...
+transforming...
+✓ 2218 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.44 kB │ gzip:  0.30 kB
+dist/assets/index-BoA9Arpm.css   29.81 kB │ gzip:  6.04 kB
+dist/assets/index-Cg87yOAx.js   267.92 kB │ gzip: 81.81 kB
+
+✓ built in 814ms

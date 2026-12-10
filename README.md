@@ -272,3 +272,53 @@ Nandan N M
 
 Developed for the Incubyte Software Craftsperson
 Apprentice assessment.
+
+## Application Screenshots
+
+### 01 Homepage
+
+![01 Homepage](screenshots/01-homepage.png)
+
+### 02 Login
+
+![02 Login](screenshots/02-login.png)
+
+### 03 Registration
+
+![03 Registration](screenshots/03-registration.png)
+
+### 04 Events
+
+![04 Events](screenshots/04-events.png)
+
+### 05 Advanced Filters
+
+![05 Advanced Filters](screenshots/05-advanced-filters.png)
+
+### 06 Ticket Checkout
+
+![06 Ticket Checkout](screenshots/06-ticket-checkout.png)
+
+### 07 Booking Confirmation
+
+![07 Booking Confirmation](screenshots/07-booking-confirmation.png)
+
+### 08 My Bookings
+
+![08 My Bookings](screenshots/08-my-bookings.png)
+
+### 09 Cancellation
+
+![09 Cancellation](screenshots/09-cancellation.png)
+
+### 10 Light Mode
+
+![10 Light Mode](screenshots/10-light-mode.png)
+
+### 11 Admin Dashboard
+
+![11 Admin Dashboard](screenshots/11-admin-dashboard.png)
+
+### 12 Admin Create Event
+
+![12 Admin Create Event](screenshots/12-admin-create-event.png)
