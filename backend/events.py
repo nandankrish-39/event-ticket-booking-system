@@ -248,6 +248,19 @@ def create_event_router(database_path, jwt_secret):
     ):
         with closing(sqlite3.connect(database_path)) as db:
             with db:
+
+                db.execute("BEGIN IMMEDIATE")
+
+                existing = db.execute(
+                    "SELECT 1 FROM bookings WHERE event_id = ? LIMIT 1",
+                    (event_id,)
+                ).fetchone()
+
+                if existing:
+                    raise HTTPException(
+                        409, "Cannot delete an event with booking history"
+                    )
+
                 cursor = db.execute(
                     "DELETE FROM events WHERE id = ?",
                     (event_id,)

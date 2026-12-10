@@ -1,3 +1,4 @@
+from backend.bookings import create_booking_router
 from backend.events import create_event_router
 import sqlite3
 from contextlib import closing
@@ -104,5 +105,7 @@ def create_app(database_path: str, jwt_secret: str):
         }
 
     app.include_router(create_event_router(database_path, jwt_secret))
+
+    app.include_router(create_booking_router(database_path, jwt_secret))
 
     return app
