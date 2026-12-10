@@ -9,6 +9,7 @@ import AuthForm from './AuthForm'
 import EventCard from './EventCard'
 import BookingDialog from './BookingDialog'
 import MyBookings from './MyBookings'
+import AdminDashboard from './AdminDashboard'
 import { api } from './api'
 
 export default function App() {
@@ -25,6 +26,7 @@ export default function App() {
   const [category, setCategory] = useState('all')
   const [selected, setSelected] = useState(null)
   const [showBookings, setShowBookings] = useState(false)
+  const [showAdmin, setShowAdmin] = useState(false)
   const [confirmation, setConfirmation] = useState(null)
   const [refresh, setRefresh] = useState(0)
 
@@ -99,6 +101,7 @@ export default function App() {
   }
 
   function logout() {
+    setShowAdmin(false)
     setShowBookings(false)
     setConfirmation(null)
     setSession(null)
@@ -155,12 +158,26 @@ export default function App() {
             {session && (
               <button
                 onClick={() => {
+                  setShowAdmin(false)
                   setShowBookings(v => !v)
                   setConfirmation(null)
                 }}
                 className="glass flex items-center gap-2 rounded-xl p-3 text-sm font-bold">
                 <Ticket size={18}/>
                 {showBookings ? 'Explore events' : 'My Bookings'}
+              </button>
+            )}
+
+            {session?.role === 'admin' && (
+              <button
+                onClick={() => {
+                  setShowAdmin(v => !v)
+                  setShowBookings(false)
+                  setConfirmation(null)
+                }}
+                className="flex items-center gap-2 rounded-xl bg-violet-600 p-3 text-sm font-bold text-white">
+                <ShieldCheck size={18}/>
+                {showAdmin ? 'Exit admin' : 'Admin Dashboard'}
               </button>
             )}
 
@@ -255,7 +272,13 @@ export default function App() {
 
             {session ? (
               <section id="discover" className="py-10">
-                {showBookings ? (
+                {showAdmin && session.role === 'admin' ? (
+                  <AdminDashboard
+                    events={events}
+                    token={session.access_token}
+                    onChanged={() => setRefresh(r => r + 1)}
+                  />
+                ) : showBookings ? (
                   <MyBookings
                     token={session.access_token}
                     onChanged={() => setRefresh(r => r + 1)}
