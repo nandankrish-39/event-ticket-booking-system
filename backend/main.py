@@ -1,3 +1,4 @@
+from backend.events import create_event_router
 import sqlite3
 from contextlib import closing
 
@@ -101,5 +102,7 @@ def create_app(database_path: str, jwt_secret: str):
             "token_type": "bearer",
             "role": user["role"]
         }
+
+    app.include_router(create_event_router(database_path, jwt_secret))
 
     return app
