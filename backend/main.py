@@ -1,13 +1,10 @@
 import sqlite3
-import jwt
-from datetime import datetime, timedelta, timezone
 from contextlib import closing
 
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field, field_validator
-from pwdlib import PasswordHash
+from backend.security import password_hash, create_access_token
 
-password_hash = PasswordHash.recommended()
 
 
 class RegisterRequest(BaseModel):
@@ -95,17 +92,8 @@ def create_app(database_path: str, jwt_secret: str):
                 detail="Invalid email or password"
             )
 
-        now = datetime.now(timezone.utc)
-
-        token = jwt.encode(
-            {
-                "sub": str(user["id"]),
-                "role": user["role"],
-                "iat": now,
-                "exp": now + timedelta(hours=1)
-            },
-            jwt_secret,
-            algorithm="HS256"
+        token = create_access_token(
+            user["id"], user["role"], jwt_secret
         )
 
         return {
