@@ -7,6 +7,7 @@ import {
 
 import AuthForm from './AuthForm'
 import EventCard from './EventCard'
+import BookingDialog from './BookingDialog'
 import { api } from './api'
 
 export default function App() {
@@ -22,6 +23,7 @@ export default function App() {
   const [search, setSearch] = useState('')
   const [category, setCategory] = useState('all')
   const [selected, setSelected] = useState(null)
+  const [confirmation, setConfirmation] = useState(null)
   const [refresh, setRefresh] = useState(0)
 
   useEffect(() => {
@@ -77,7 +79,25 @@ export default function App() {
     setError('')
   }
 
+  async function confirmBooking(quantity) {
+    const result = await api(`/events/${selected.id}/book`, {
+      method: 'POST',
+      token: session.access_token,
+      body: { tickets: quantity }
+    })
+
+    setConfirmation({
+      name: selected.name,
+      quantity,
+      id: result.id
+    })
+
+    setSelected(null)
+    setRefresh(r => r + 1)
+  }
+
   function logout() {
+    setConfirmation(null)
     setSession(null)
     setEvents([])
     setSelected(null)
@@ -303,7 +323,10 @@ export default function App() {
                     {filteredEvents.map(event => (
                       <EventCard key={event.id}
                         event={event}
-                        onBook={setSelected}/>
+                        onBook={event => {
+                          setConfirmation(null)
+                          setSelected(event)
+                        }}/>
                     ))}
                   </div>
                 )}
@@ -333,23 +356,44 @@ export default function App() {
       </main>
 
       {selected && session && (
-        <section role="dialog" aria-label="Selected event"
-          className="glass mx-auto mb-8 max-w-md rounded-3xl p-6">
-          <div className="flex items-center justify-between">
-            <h2 className="text-xl font-bold">{selected.name}</h2>
-            <button aria-label="Close event details"
-              onClick={() => setSelected(null)}>
-              <X size={22}/>
+        <BookingDialog
+          key={selected.id}
+          event={selected}
+          onConfirm={confirmBooking}
+          onClose={() => setSelected(null)}
+        />
+      )}
+
+      {confirmation && session && (
+        <section role="status"
+          className="glass appear fixed bottom-5 right-5 left-5 z-[90] rounded-2xl border border-emerald-500/30 p-5 shadow-2xl sm:left-auto sm:w-96">
+
+          <div className="flex items-start gap-3">
+            <ShieldCheck size={30} className="text-emerald-500"/>
+
+            <div className="flex-1">
+              <h3 className="text-lg font-black text-emerald-500">
+                Booking confirmed!
+              </h3>
+
+              <p className="mt-2 font-bold">
+                {confirmation.name}
+              </p>
+
+              <p className="mt-1 text-sm opacity-70">
+                {confirmation.quantity} ticket(s) reserved successfully.
+              </p>
+
+              <p className="mt-2 text-xs opacity-60">
+                Booking reference: #{confirmation.id}
+              </p>
+            </div>
+
+            <button aria-label="Dismiss confirmation"
+              onClick={() => setConfirmation(null)}>
+              <X size={20}/>
             </button>
           </div>
-
-          <p className="mt-3 opacity-70">{selected.venue}</p>
-          <p className="mt-2">
-            {selected.seats_available} seats available
-          </p>
-          <p className="mt-4 text-sm text-violet-500">
-            Ticket checkout is not yet available in this preview.
-          </p>
         </section>
       )}
 
