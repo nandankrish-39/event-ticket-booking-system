@@ -1,4 +1,6 @@
 import sqlite3
+import jwt
+from datetime import datetime, timedelta, timezone
 from contextlib import closing
 
 from fastapi import FastAPI, HTTPException
@@ -72,6 +74,44 @@ def create_app(database_path: str, jwt_secret: str):
             "id": user_id,
             "email": data.email,
             "role": "user"
+        }
+
+
+    @app.post("/api/auth/login")
+    def login(data: RegisterRequest):
+        with closing(sqlite3.connect(database_path)) as db:
+            db.row_factory = sqlite3.Row
+
+            user = db.execute(
+                "SELECT * FROM users WHERE email = ?",
+                (data.email,)
+            ).fetchone()
+
+        if user is None or not password_hash.verify(
+            data.password, user["password_hash"]
+        ):
+            raise HTTPException(
+                status_code=401,
+                detail="Invalid email or password"
+            )
+
+        now = datetime.now(timezone.utc)
+
+        token = jwt.encode(
+            {
+                "sub": str(user["id"]),
+                "role": user["role"],
+                "iat": now,
+                "exp": now + timedelta(hours=1)
+            },
+            jwt_secret,
+            algorithm="HS256"
+        )
+
+        return {
+            "access_token": token,
+            "token_type": "bearer",
+            "role": user["role"]
         }
 
     return app
