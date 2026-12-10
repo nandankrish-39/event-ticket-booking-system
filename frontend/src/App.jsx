@@ -1,110 +1,360 @@
 import { useState, useEffect } from 'react'
 import {
-  Ticket, Moon, Sun, ArrowUpRight,
-  Sparkles, CalendarDays, ShieldCheck
+  Ticket, Moon, Sun, ArrowUpRight, Sparkles,
+  LogOut, UserCircle, Search, CalendarDays,
+  RefreshCw, ShieldCheck, X, LoaderCircle
 } from 'lucide-react'
 
+import AuthForm from './AuthForm'
+import EventCard from './EventCard'
+import { api } from './api'
+
 export default function App() {
-  const [theme, setTheme] = useState('dark')
+  const [theme, setTheme] = useState(
+    () => localStorage.getItem('eventix-theme') || 'dark'
+  )
+
+  const [session, setSession] = useState(null)
+  const [authOpen, setAuthOpen] = useState(false)
+  const [events, setEvents] = useState([])
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState('')
+  const [search, setSearch] = useState('')
+  const [category, setCategory] = useState('all')
+  const [selected, setSelected] = useState(null)
+  const [refresh, setRefresh] = useState(0)
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme
+    localStorage.setItem('eventix-theme', theme)
   }, [theme])
+
+  useEffect(() => {
+    if (!session) return
+
+    let active = true
+    setLoading(true)
+    setError('')
+
+    api('/events', { token: session.access_token })
+      .then(data => {
+        if (active) setEvents(data)
+      })
+      .catch(err => {
+        if (!active) return
+
+        setError(err.message)
+
+        if (err.status === 401) {
+          setSession(null)
+          setEvents([])
+          setSelected(null)
+          setAuthOpen(true)
+        }
+      })
+      .finally(() => {
+        if (active) setLoading(false)
+      })
+
+    return () => { active = false }
+  }, [session, refresh])
+
+  async function authenticate(mode, credentials) {
+    if (mode === 'register') {
+      await api('/auth/register', {
+        method: 'POST',
+        body: credentials
+      })
+    }
+
+    const result = await api('/auth/login', {
+      method: 'POST',
+      body: credentials
+    })
+
+    setSession({ ...result, email: credentials.email })
+    setAuthOpen(false)
+    setError('')
+  }
+
+  function logout() {
+    setSession(null)
+    setEvents([])
+    setSelected(null)
+    setError('')
+    setAuthOpen(false)
+    setLoading(false)
+  }
+
+  const filteredEvents = events.filter(event => {
+    const query = search.trim().toLowerCase()
+
+    const matchesSearch = [
+      event.name, event.venue, event.category
+    ].some(value => value.toLowerCase().includes(query))
+
+    const matchesCategory =
+      category === 'all' ||
+      event.category.toLowerCase() === category
+
+    return matchesSearch && matchesCategory
+  })
 
   return (
     <div className="min-h-screen">
       <header className="glass sticky top-0 z-50">
-        <nav className="mx-auto flex max-w-7xl items-center justify-between p-5">
-          <div className="flex items-center gap-3">
-            <div className="rounded-xl bg-violet-600 p-2.5 text-white">
+        <nav className="mx-auto flex max-w-7xl flex-wrap
+          items-center justify-between gap-3 p-4 sm:p-5">
+
+          <a href="#" className="flex items-center gap-3">
+            <div className="rounded-xl bg-violet-600
+              p-2.5 text-white">
               <Ticket size={24}/>
             </div>
+
             <span className="text-2xl font-black tracking-tighter">
               EVENTIX<span className="text-violet-500">.</span>
             </span>
-          </div>
+          </a>
 
-          <button
-            aria-label="Toggle theme"
-            className="glass rounded-xl p-3"
-            onClick={() => setTheme(t => t === 'dark' ? 'light' : 'dark')}
-          >
-            {theme === 'dark' ? <Sun size={20}/> : <Moon size={20}/>}
-          </button>
+          <div className="flex items-center gap-2">
+            <button
+              aria-label="Toggle theme"
+              className="glass rounded-xl p-3"
+              onClick={() => setTheme(t =>
+                t === 'dark' ? 'light' : 'dark'
+              )}>
+              {theme === 'dark'
+                ? <Sun size={19}/>
+                : <Moon size={19}/>}
+            </button>
+
+            {session ? (
+              <button onClick={logout}
+                className="glass flex items-center gap-2
+                rounded-xl p-3 text-sm font-bold">
+                <LogOut size={17}/> Logout
+              </button>
+            ) : !authOpen && (
+              <button onClick={() => setAuthOpen(true)}
+                className="flex items-center gap-2 rounded-xl
+                bg-violet-600 px-4 py-3 text-sm font-bold text-white">
+                <UserCircle size={18}/> Sign in
+              </button>
+            )}
+          </div>
         </nav>
       </header>
 
       <main className="mx-auto max-w-7xl p-5">
-        <section className="relative mt-5 overflow-hidden rounded-[32px]
-          bg-gradient-to-br from-[#100b29] via-[#361477] to-[#075985]
-          px-7 py-16 text-white md:px-16 md:py-28">
 
-          <div className="absolute -right-20 -top-24 h-96 w-96
-            rounded-full border border-white/10"/>
-
-          <div className="absolute -right-8 top-10 h-72 w-72
-            rounded-full border border-white/10"/>
-
-          <Ticket size={220} strokeWidth={0.6}
-            className="float-animation absolute right-10 top-16
-            hidden text-white/20 md:block"/>
-
-          <div className="appear relative max-w-2xl">
-            <span className="inline-flex items-center gap-2 rounded-full
-              border border-white/20 bg-white/10 px-4 py-2 text-xs
-              font-semibold tracking-widest">
-              <Sparkles size={15}/>
-              YOUR NEXT EXPERIENCE
-            </span>
-
-            <h1 className="mt-7 text-5xl font-black leading-tight
-              tracking-tighter md:text-7xl">
-              Life happens.<br/>
-              <span className="text-violet-300">Be there.</span>
-            </h1>
-
-            <p className="mt-5 max-w-lg leading-relaxed text-white/70">
-              Discover unforgettable experiences, extraordinary
-              performances and moments that bring us together.
-            </p>
-
-            <a href="#discover"
-              className="mt-8 inline-flex items-center gap-3 rounded-2xl
-              bg-white px-6 py-4 font-bold text-violet-950">
-              Explore EVENTIX <ArrowUpRight size={20}/>
-            </a>
-          </div>
-        </section>
-
-        <section id="discover" className="py-12">
-          <p className="text-sm font-bold tracking-widest text-violet-500">
-            DISCOVER MORE
+        {error && (
+          <p role="alert" className="my-4 rounded-xl
+            bg-rose-500/10 p-4 text-rose-500">
+            {error}
           </p>
+        )}
 
-          <h2 className="mt-2 text-3xl font-black tracking-tight">
-            Experiences beyond ordinary.
-          </h2>
+        {authOpen && !session ? (
+          <div className="py-10">
+            <button onClick={() => setAuthOpen(false)}
+              className="mx-auto mb-5 flex items-center gap-2
+              text-sm opacity-70">
+              <X size={18}/> Back to home
+            </button>
 
-          <div className="mt-6 grid gap-4 md:grid-cols-3">
-            {[
-              [CalendarDays, 'Discover', 'Explore upcoming events.'],
-              [Ticket, 'Book', 'Reserve your next experience.'],
-              [ShieldCheck, 'Experience', 'Secure and simple ticket booking.']
-            ].map(([Icon, title, description]) => (
-              <article key={title}
-                className="glass rounded-3xl p-6 transition-all
-                duration-300 hover:-translate-y-1">
-                <Icon size={30} className="text-violet-500"/>
-                <h3 className="mt-4 text-xl font-bold">{title}</h3>
-                <p className="mt-2 text-sm opacity-70">{description}</p>
-              </article>
-            ))}
+            <AuthForm onAuth={authenticate}/>
           </div>
-        </section>
+        ) : (
+          <>
+            <section className="relative mt-4 overflow-hidden
+              rounded-[32px] bg-gradient-to-br from-[#100b29]
+              via-[#361477] to-[#075985] px-7 py-14
+              text-white md:px-16 md:py-24">
+
+              <div className="absolute -right-16 -top-20
+                h-96 w-96 rounded-full border border-white/10"/>
+
+              <Ticket size={220} strokeWidth={0.6}
+                className="float-animation absolute right-12 top-12
+                hidden text-white/20 md:block"/>
+
+              <div className="appear relative max-w-2xl">
+                <span className="inline-flex items-center gap-2
+                  rounded-full bg-white/10 px-4 py-2
+                  text-xs font-bold tracking-widest">
+                  <Sparkles size={15}/>
+                  YOUR NEXT EXPERIENCE
+                </span>
+
+                <h1 className="mt-6 text-5xl font-black
+                  leading-tight tracking-tighter md:text-7xl">
+                  Life happens.<br/>
+                  <span className="text-violet-300">
+                    Be there.
+                  </span>
+                </h1>
+
+                <p className="mt-5 max-w-lg text-white/70">
+                  Discover unforgettable experiences and
+                  make every moment count.
+                </p>
+
+                {session ? (
+                  <a href="#discover"
+                    className="mt-7 inline-flex items-center gap-2
+                    rounded-xl bg-white px-6 py-4
+                    font-bold text-violet-950">
+                    Explore events <ArrowUpRight size={19}/>
+                  </a>
+                ) : (
+                  <button onClick={() => setAuthOpen(true)}
+                    className="mt-7 inline-flex items-center gap-2
+                    rounded-xl bg-white px-6 py-4
+                    font-bold text-violet-950">
+                    Get started <ArrowUpRight size={19}/>
+                  </button>
+                )}
+              </div>
+            </section>
+
+            {session ? (
+              <section id="discover" className="py-10">
+
+                <div className="mb-7 flex flex-wrap
+                  items-center justify-between gap-4">
+
+                  <div>
+                    <p className="text-xs font-bold tracking-widest
+                      text-violet-500">
+                      DISCOVER EVENTIX
+                    </p>
+                    <h2 className="mt-2 text-3xl font-black">
+                      Upcoming events
+                    </h2>
+                    <p className="mt-2 text-sm opacity-60">
+                      Welcome, {session.email}
+                    </p>
+
+                    {session.role === 'admin' && (
+                      <p className="mt-2 flex items-center gap-2
+                        text-sm text-violet-500">
+                        <ShieldCheck size={17}/> Administrator
+                      </p>
+                    )}
+                  </div>
+
+                  <button onClick={() => setRefresh(r => r + 1)}
+                    aria-label="Refresh events"
+                    className="glass rounded-xl p-3">
+                    <RefreshCw size={20}/>
+                  </button>
+                </div>
+
+                <div className="mb-5 flex flex-col gap-3 sm:flex-row">
+                  <div className="glass flex flex-1
+                    items-center gap-3 rounded-xl px-4">
+                    <Search size={20} className="text-violet-500"/>
+
+                    <input
+                      aria-label="Search events"
+                      value={search}
+                      onChange={e => setSearch(e.target.value)}
+                      placeholder="Search events, venues..."
+                      className="w-full bg-transparent py-4 outline-none"
+                    />
+                  </div>
+
+                  <select
+                    aria-label="Event category"
+                    value={category}
+                    onChange={e => setCategory(e.target.value)}
+                    className="glass rounded-xl p-4">
+                    <option value="all">All categories</option>
+                    {[...new Set(events.map(e =>
+                      e.category.toLowerCase()
+                    ))].map(value => (
+                      <option key={value} value={value}>
+                        {value}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                {loading ? (
+                  <div className="flex justify-center p-12">
+                    <LoaderCircle size={36}
+                      className="animate-spin text-violet-500"/>
+                  </div>
+                ) : filteredEvents.length === 0 ? (
+                  <div className="glass rounded-3xl p-12 text-center">
+                    <CalendarDays size={44}
+                      className="mx-auto mb-4 text-violet-500"/>
+                    <h3 className="text-xl font-bold">
+                      No events found
+                    </h3>
+                    <p className="mt-2 text-sm opacity-60">
+                      Try another search or check back later.
+                    </p>
+                  </div>
+                ) : (
+                  <div className="grid gap-5 sm:grid-cols-2
+                    lg:grid-cols-3">
+                    {filteredEvents.map(event => (
+                      <EventCard key={event.id}
+                        event={event}
+                        onBook={setSelected}/>
+                    ))}
+                  </div>
+                )}
+              </section>
+            ) : (
+              <section className="grid gap-4 py-10 md:grid-cols-3">
+                {[
+                  [CalendarDays, 'Discover', 'Explore upcoming events.'],
+                  [Ticket, 'Book', 'Reserve your next experience.'],
+                  [ShieldCheck, 'Experience', 'Simple and secure booking.']
+                ].map(([Icon, title, description]) => (
+                  <article key={title}
+                    className="glass rounded-3xl p-6">
+                    <Icon size={30} className="text-violet-500"/>
+                    <h3 className="mt-4 text-xl font-bold">
+                      {title}
+                    </h3>
+                    <p className="mt-2 text-sm opacity-60">
+                      {description}
+                    </p>
+                  </article>
+                ))}
+              </section>
+            )}
+          </>
+        )}
       </main>
 
-      <footer className="border-t border-violet-500/10 p-6
-        text-center text-sm opacity-60">
+      {selected && session && (
+        <section role="dialog" aria-label="Selected event"
+          className="glass mx-auto mb-8 max-w-md rounded-3xl p-6">
+          <div className="flex items-center justify-between">
+            <h2 className="text-xl font-bold">{selected.name}</h2>
+            <button aria-label="Close event details"
+              onClick={() => setSelected(null)}>
+              <X size={22}/>
+            </button>
+          </div>
+
+          <p className="mt-3 opacity-70">{selected.venue}</p>
+          <p className="mt-2">
+            {selected.seats_available} seats available
+          </p>
+          <p className="mt-4 text-sm text-violet-500">
+            Ticket checkout is not yet available in this preview.
+          </p>
+        </section>
+      )}
+
+      <footer className="border-t border-violet-500/10
+        p-6 text-center text-sm opacity-60">
         EVENTIX — Discover. Book. Experience.
       </footer>
     </div>
