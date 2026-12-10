@@ -10,6 +10,7 @@ import EventCard from './EventCard'
 import BookingDialog from './BookingDialog'
 import MyBookings from './MyBookings'
 import AdminDashboard from './AdminDashboard'
+import AdvancedFilters, { emptyFilters } from './AdvancedFilters'
 import { api } from './api'
 
 export default function App() {
@@ -23,6 +24,11 @@ export default function App() {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
   const [search, setSearch] = useState('')
+  const [filters, setFilters] = useState({ ...emptyFilters })
+  const [advancedQuery, setAdvancedQuery] = useState('')
+  const [advancedResults, setAdvancedResults] = useState(null)
+  const [filterLoading, setFilterLoading] = useState(false)
+  const [filterError, setFilterError] = useState('')
   const [category, setCategory] = useState('all')
   const [selected, setSelected] = useState(null)
   const [showBookings, setShowBookings] = useState(false)
@@ -65,6 +71,57 @@ export default function App() {
     return () => { active = false }
   }, [session, refresh])
 
+  useEffect(() => {
+    if (!session || !advancedQuery) return
+
+    let active = true
+    setFilterLoading(true)
+    setFilterError('')
+
+    api(`/events/search?${advancedQuery}`, {
+      token: session.access_token
+    })
+      .then(data => {
+        if (active) setAdvancedResults(data)
+      })
+      .catch(err => {
+        if (active) {
+          setAdvancedResults([])
+          setFilterError(err.message)
+        }
+      })
+      .finally(() => {
+        if (active) setFilterLoading(false)
+      })
+
+    return () => { active = false }
+  }, [session, advancedQuery, refresh])
+
+  function applyFilters(query) {
+    setSearch('')
+    setCategory('all')
+    setFilterError('')
+
+    if (query === advancedQuery && query) {
+      setRefresh(r => r + 1)
+      return
+    }
+
+    setAdvancedResults(null)
+    setFilterLoading(Boolean(query))
+    setAdvancedQuery(query)
+  }
+
+  function clearFilters() {
+    setFilters({ ...emptyFilters })
+    setAdvancedQuery('')
+    setAdvancedResults(null)
+    setFilterLoading(false)
+    setFilterError('')
+    setSearch('')
+    setCategory('all')
+  }
+
   async function authenticate(mode, credentials) {
     if (mode === 'register') {
       await api('/auth/register', {
@@ -78,6 +135,7 @@ export default function App() {
       body: credentials
     })
 
+    clearFilters()
     setSession({ ...result, email: credentials.email })
     setAuthOpen(false)
     setError('')
@@ -101,6 +159,7 @@ export default function App() {
   }
 
   function logout() {
+    clearFilters()
     setShowAdmin(false)
     setShowBookings(false)
     setConfirmation(null)
@@ -112,7 +171,11 @@ export default function App() {
     setLoading(false)
   }
 
-  const filteredEvents = events.filter(event => {
+  const visibleEvents = advancedQuery
+    ? (advancedResults ?? [])
+    : events
+
+  const filteredEvents = visibleEvents.filter(event => {
     const query = search.trim().toLowerCase()
 
     const matchesSearch = [
@@ -345,7 +408,28 @@ export default function App() {
                   </select>
                 </div>
 
-                {loading ? (
+                <AdvancedFilters
+                  values={filters}
+                  onChange={setFilters}
+                  onApply={applyFilters}
+                  onClear={clearFilters}
+                  active={Boolean(advancedQuery)}
+                />
+
+                {filterError && (
+                  <p role="alert" className="mb-5 rounded-xl bg-rose-500/10 p-4 text-rose-500">
+                    {filterError}
+                  </p>
+                )}
+
+                {advancedQuery && !filterLoading && !filterError &&
+                  advancedResults !== null && (
+                    <p className="mb-5 text-sm font-bold text-violet-500">
+                      {filteredEvents.length} {filteredEvents.length === 1 ? 'event' : 'events'} found
+                    </p>
+                )}
+
+                {loading || filterLoading ? (
                   <div className="flex justify-center p-12">
                     <LoaderCircle size={36}
                       className="animate-spin text-violet-500"/>
