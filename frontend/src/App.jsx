@@ -8,6 +8,7 @@ import {
 import AuthForm from './AuthForm'
 import EventCard from './EventCard'
 import BookingDialog from './BookingDialog'
+import MyBookings from './MyBookings'
 import { api } from './api'
 
 export default function App() {
@@ -23,6 +24,7 @@ export default function App() {
   const [search, setSearch] = useState('')
   const [category, setCategory] = useState('all')
   const [selected, setSelected] = useState(null)
+  const [showBookings, setShowBookings] = useState(false)
   const [confirmation, setConfirmation] = useState(null)
   const [refresh, setRefresh] = useState(0)
 
@@ -97,6 +99,7 @@ export default function App() {
   }
 
   function logout() {
+    setShowBookings(false)
     setConfirmation(null)
     setSession(null)
     setEvents([])
@@ -148,6 +151,18 @@ export default function App() {
                 ? <Sun size={19}/>
                 : <Moon size={19}/>}
             </button>
+
+            {session && (
+              <button
+                onClick={() => {
+                  setShowBookings(v => !v)
+                  setConfirmation(null)
+                }}
+                className="glass flex items-center gap-2 rounded-xl p-3 text-sm font-bold">
+                <Ticket size={18}/>
+                {showBookings ? 'Explore events' : 'My Bookings'}
+              </button>
+            )}
 
             {session ? (
               <button onClick={logout}
@@ -240,6 +255,12 @@ export default function App() {
 
             {session ? (
               <section id="discover" className="py-10">
+                {showBookings ? (
+                  <MyBookings
+                    token={session.access_token}
+                    onChanged={() => setRefresh(r => r + 1)}
+                  />
+                ) : (<>
 
                 <div className="mb-7 flex flex-wrap
                   items-center justify-between gap-4">
@@ -330,6 +351,7 @@ export default function App() {
                     ))}
                   </div>
                 )}
+              </>)}
               </section>
             ) : (
               <section className="grid gap-4 py-10 md:grid-cols-3">
