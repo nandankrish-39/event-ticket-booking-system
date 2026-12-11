@@ -183,6 +183,7 @@ describe('Ticket booking integration', () => {
       name: /increase quantity/i
     }))
 
+    fireEvent.click(screen.getByRole('button', { name: /continue to demo payment/i }))
     fireEvent.click(screen.getByRole('button', {
       name: /confirm booking/i
     }))

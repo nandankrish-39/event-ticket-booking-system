@@ -322,3 +322,37 @@ Apprentice assessment.
 ### 12 Admin Create Event
 
 ![12 Admin Create Event](screenshots/12-admin-create-event.png)
+
+
+## EVENTIX 2.0 — Live Arena Edition
+
+### New Features
+- Zentry-inspired cinematic homepage.
+- Polar Night, Frost White and Aurora Green theme.
+- Animated stadium lighting, lasers and cinematic transitions.
+- Simulated UPI, card and net banking checkout.
+- No real payments or banking credentials required.
+- Existing authentication, booking and admin functionality preserved.
+
+### Demo Payment Screenshots
+
+#### UPI Payment
+![Demo UPI](screenshots/06a-demo-upi.png)
+
+#### Card Payment
+![Demo Card](screenshots/06b-demo-card.png)
+
+#### Net Banking
+![Demo Net Banking](screenshots/06c-demo-net-banking.png)
+
+### Verification
+- 29 frontend tests passed.
+- Production build successful.
+- 15 application screenshots captured.
+- Booking reduces available seats.
+- Cancellation restores available seats.
+
+### Additional AI Usage
+ChatGPT assisted with cinematic UI development,
+demo checkout implementation, test updates and
+browser screenshot automation.

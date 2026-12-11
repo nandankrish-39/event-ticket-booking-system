@@ -111,7 +111,14 @@ with sync_playwright() as p:
     page.get_by_role("button", name="Increase quantity").click()
     capture("06-ticket-checkout")
 
-    page.get_by_role("button", name="Confirm booking").click()
+    page.get_by_role("button", name="Continue to demo payment").click()
+    page.locator('input[name="demo-method"][value="upi"]').check()
+    capture("06a-demo-upi")
+    page.locator('input[name="demo-method"][value="card"]').check()
+    capture("06b-demo-card")
+    page.locator('input[name="demo-method"][value="bank"]').check()
+    capture("06c-demo-net-banking")
+    page.get_by_role("button", name="Confirm booking — demo payment").click()
     page.get_by_text("Booking confirmed!", exact=True).wait_for()
     capture("07-booking-confirmation")
 

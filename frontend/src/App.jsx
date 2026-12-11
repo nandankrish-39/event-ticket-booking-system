@@ -1,10 +1,12 @@
 import { useState, useEffect } from 'react'
 import {
-  Ticket, Moon, Sun, ArrowUpRight, Sparkles,
+  Ticket, Moon, Sun,
   LogOut, UserCircle, Search, CalendarDays,
   RefreshCw, ShieldCheck, X, LoaderCircle
 } from 'lucide-react'
 
+import ArenaHero from './ArenaHero'
+import './arena.css'
 import AuthForm from './AuthForm'
 import EventCard from './EventCard'
 import BookingDialog from './BookingDialog'
@@ -190,7 +192,7 @@ export default function App() {
   })
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen arena-app">
       <header className="glass sticky top-0 z-50">
         <nav className="mx-auto flex max-w-7xl flex-wrap
           items-center justify-between gap-3 p-4 sm:p-5">
@@ -282,56 +284,8 @@ export default function App() {
           </div>
         ) : (
           <>
-            <section className="relative mt-4 overflow-hidden
-              rounded-[32px] bg-gradient-to-br from-[#100b29]
-              via-[#361477] to-[#075985] px-7 py-14
-              text-white md:px-16 md:py-24">
-
-              <div className="absolute -right-16 -top-20
-                h-96 w-96 rounded-full border border-white/10"/>
-
-              <Ticket size={220} strokeWidth={0.6}
-                className="float-animation absolute right-12 top-12
-                hidden text-white/20 md:block"/>
-
-              <div className="appear relative max-w-2xl">
-                <span className="inline-flex items-center gap-2
-                  rounded-full bg-white/10 px-4 py-2
-                  text-xs font-bold tracking-widest">
-                  <Sparkles size={15}/>
-                  YOUR NEXT EXPERIENCE
-                </span>
-
-                <h1 className="mt-6 text-5xl font-black
-                  leading-tight tracking-tighter md:text-7xl">
-                  Life happens.<br/>
-                  <span className="text-violet-300">
-                    Be there.
-                  </span>
-                </h1>
-
-                <p className="mt-5 max-w-lg text-white/70">
-                  Discover unforgettable experiences and
-                  make every moment count.
-                </p>
-
-                {session ? (
-                  <a href="#discover"
-                    className="mt-7 inline-flex items-center gap-2
-                    rounded-xl bg-white px-6 py-4
-                    font-bold text-violet-950">
-                    Explore events <ArrowUpRight size={19}/>
-                  </a>
-                ) : (
-                  <button onClick={() => setAuthOpen(true)}
-                    className="mt-7 inline-flex items-center gap-2
-                    rounded-xl bg-white px-6 py-4
-                    font-bold text-violet-950">
-                    Get started <ArrowUpRight size={19}/>
-                  </button>
-                )}
-              </div>
-            </section>
+            <ArenaHero signedIn={Boolean(session)}
+              onStart={() => setAuthOpen(true)}/>
 
             {session ? (
               <section id="discover" className="py-10">
@@ -528,7 +482,7 @@ export default function App() {
 
       <footer className="border-t border-violet-500/10
         p-6 text-center text-sm opacity-60">
-        EVENTIX — Discover. Book. Experience.
+        EVENTIX — LIVE ARENA EDITION · Discover. Book. Experience.
       </footer>
     </div>
   )

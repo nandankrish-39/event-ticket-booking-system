@@ -1,142 +1,90 @@
-import { useState } from 'react'
-import { Ticket, X, Plus, Minus, MapPin, ArrowRight, ShieldCheck } from 'lucide-react'
+// EVENTIX DEMO CHECKOUT V1 — no real payment processing or financial credentials.
+import { useRef, useState } from 'react'
+import { Ticket, X, Plus, Minus, MapPin, ArrowRight, ShieldCheck, ArrowLeft, Smartphone, CreditCard, Landmark, LoaderCircle } from 'lucide-react'
+import './demo-checkout.css'
 
 const money = value => new Intl.NumberFormat('en-IN', {
-  style: 'currency',
-  currency: 'INR',
-  minimumFractionDigits: 0,
-  maximumFractionDigits: 2
+  style: 'currency', currency: 'INR', minimumFractionDigits: 0, maximumFractionDigits: 2
 }).format(value)
+const methods = [
+  { id: 'upi', label: 'UPI', detail: 'Sample UPI address', Icon: Smartphone },
+  { id: 'card', label: 'Card', detail: 'Fictional test card', Icon: CreditCard },
+  { id: 'bank', label: 'Net banking', detail: 'Simulated bank', Icon: Landmark }
+]
+const fixtures = {
+  upi: [['Sample UPI ID', 'eventix@demo (fictional)']],
+  card: [['Sample cardholder', 'EVENTIX DEMO'], ['Sample card', 'DEMO •••• 4242'], ['Sample expiry', 'MM/YY (demo)'], ['Sample security code', 'Not required']],
+  bank: [['Sample bank', 'EVENTIX Test Bank'], ['Sample account', 'DEMO-ACCOUNT']]
+}
 
 export default function BookingDialog({ event, onConfirm, onClose }) {
   const [quantity, setQuantity] = useState(1)
+  const [step, setStep] = useState('tickets')
+  const [method, setMethod] = useState('upi')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
-
-  const unavailable = event.seats_available < 1 ||
-    new Date(event.date_time).getTime() <= Date.now()
-
+  const pending = useRef(false)
+  const unavailable = event.seats_available < 1 || new Date(event.date_time).getTime() <= Date.now()
+  const invalid = unavailable || quantity < 1 || quantity > event.seats_available
   const total = Math.round(event.ticket_price * 100) * quantity / 100
 
   async function confirm() {
-    if (loading || unavailable || quantity > event.seats_available) return
-
+    if (pending.current || invalid || step !== 'payment') return
+    pending.current = true
     setLoading(true)
     setError('')
-
     try {
+      // The existing API is authoritative for seat availability and booking price.
+      // Only ticket quantity is sent, never the simulated payment details.
       await onConfirm(quantity)
     } catch (err) {
       setError(err.message || 'Booking failed')
     } finally {
+      pending.current = false
       setLoading(false)
     }
   }
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-black/70 p-4 backdrop-blur-md">
-      <section role="dialog" aria-modal="true" aria-label="Ticket checkout"
-        className="appear glass my-auto w-full max-w-lg rounded-[32px] p-6 shadow-2xl">
-
-        <div className="mb-6 flex items-center justify-between">
-          <div>
-            <p className="text-xs font-bold tracking-widest text-violet-500">
-              YOUR EXPERIENCE
-            </p>
-            <h2 className="mt-2 text-2xl font-black">
-              Reserve your tickets
-            </h2>
-          </div>
-          <button aria-label="Close checkout" disabled={loading}
-            onClick={onClose} className="glass rounded-xl p-3">
-            <X size={20}/>
-          </button>
+    <div className="demo-checkout-backdrop">
+      <section role="dialog" aria-modal="true" aria-label="Ticket checkout" className="demo-checkout">
+        <header className="demo-checkout-header">
+          <div><span className="demo-kicker">EVENTIX / ACCESS PASS</span><h2>{step === 'tickets' ? 'Reserve your tickets' : 'Demo payment'}</h2></div>
+          <button type="button" aria-label="Close checkout" disabled={loading} onClick={onClose} className="demo-icon"><X size={20}/></button>
+        </header>
+        <div className="demo-steps" aria-label="Checkout progress"><span aria-current={step === 'tickets' ? 'step' : undefined}>01 Tickets</span><span aria-current={step === 'payment' ? 'step' : undefined}>02 Demo payment</span><span>03 Confirmation</span></div>
+        <div className="demo-pass">
+          <Ticket className="demo-pass-icon" size={130} strokeWidth={.7} aria-hidden="true"/>
+          <span className="demo-kicker">{event.category}</span>
+          <h3>{event.name}</h3>
+          <p><MapPin size={16}/> {event.venue}</p>
+          <p>{new Date(event.date_time).toLocaleString('en-IN')}</p>
+          <p className="demo-green">{event.seats_available} seats available</p>
         </div>
-
-        <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-violet-950 to-indigo-800 p-6 text-white">
-          <Ticket size={100} strokeWidth={0.7}
-            className="absolute -right-3 top-0 rotate-12 text-white/15"/>
-
-          <p className="text-xs font-bold uppercase text-violet-300">
-            {event.category}
-          </p>
-
-          <h3 className="relative mt-3 text-xl font-black">
-            {event.name}
-          </h3>
-
-          <p className="mt-3 flex items-center gap-2 text-sm">
-            <MapPin size={16}/> {event.venue}
-          </p>
-
-          <p className="mt-2 text-sm text-white/70">
-            {new Date(event.date_time).toLocaleString('en-IN')}
-          </p>
-
-          <p className="mt-4 text-sm text-emerald-300">
-            {event.seats_available} seats available
-          </p>
-        </div>
-
-        <div className="my-6 flex flex-wrap items-center justify-between gap-4">
-          <div>
-            <h4 className="font-bold">General admission</h4>
-            <p className="text-sm opacity-60">
-              {money(event.ticket_price)} per ticket
-            </p>
+        {step === 'tickets' ? <div className="demo-quantity">
+          <div><strong>General admission</strong><p>{money(event.ticket_price)} per ticket</p></div>
+          <div className="demo-counter">
+            <button type="button" aria-label="Decrease quantity" disabled={quantity <= 1 || loading} onClick={() => setQuantity(q => q - 1)} className="demo-icon"><Minus size={18}/></button>
+            <strong>{quantity}</strong>
+            <button type="button" aria-label="Increase quantity" disabled={quantity >= event.seats_available || loading || unavailable} onClick={() => setQuantity(q => q + 1)} className="demo-icon"><Plus size={18}/></button>
           </div>
-
-          <div className="flex items-center gap-4">
-            <button aria-label="Decrease quantity"
-              disabled={quantity <= 1 || loading}
-              onClick={() => setQuantity(q => q - 1)}
-              className="glass rounded-xl p-3 disabled:opacity-30">
-              <Minus size={18}/>
-            </button>
-
-            <span className="text-xl font-black">{quantity}</span>
-
-            <button aria-label="Increase quantity"
-              disabled={quantity >= event.seats_available || loading || unavailable}
-              onClick={() => setQuantity(q => q + 1)}
-              className="glass rounded-xl p-3 disabled:opacity-30">
-              <Plus size={18}/>
-            </button>
+        </div> : <div className="demo-payment-stage">
+          <div className="demo-notice"><ShieldCheck size={20}/><div><strong>DEMO MODE — No real money</strong><p>Choose fictional payment details below. Never enter real card, UPI, PIN or bank information.</p></div></div>
+          <fieldset disabled={loading} className="demo-methods"><legend>Select payment method</legend>
+            {methods.map(({id,label,detail,Icon}) => <label key={id} className="demo-method"><input type="radio" name="demo-method" value={id} checked={method === id} onChange={() => {setMethod(id);setError('')}}/><Icon size={21}/><span><strong>{label}</strong><small>{detail}</small></span></label>)}
+          </fieldset>
+          <div className="demo-fields" key={method}>
+            {fixtures[method].map(([label,value]) => <label key={label}>{label}<input value={value} readOnly aria-label={label}/></label>)}
           </div>
-        </div>
-
-        <div className="rounded-2xl bg-violet-500/10 p-5">
-          <p className="text-sm opacity-60">
-            {quantity} x {money(event.ticket_price)}
-          </p>
-
-          <div className="mt-3 flex items-center justify-between">
-            <span className="font-bold">Total amount</span>
-            <span data-testid="ticket-total"
-              className="text-3xl font-black text-violet-500">
-              {money(total)}
-            </span>
-          </div>
-        </div>
-
-        {error && (
-          <p role="alert" className="mt-4 rounded-xl bg-rose-500/10 p-4 text-sm text-rose-500">
-            {error}
-          </p>
-        )}
-
-        <button
-          disabled={loading || unavailable || quantity > event.seats_available}
-          onClick={confirm}
-          className="mt-6 flex w-full items-center justify-center gap-3 rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 p-4 font-bold text-white transition-all hover:brightness-110 disabled:opacity-40">
-          {loading ? 'Reserving tickets...' : 'Confirm booking'}
-          <ArrowRight size={20}/>
-        </button>
-
-        <p className="mt-5 flex items-center justify-center gap-2 text-xs opacity-60">
-          <ShieldCheck size={17} className="text-emerald-500"/>
-          Secure reservation - No online payment
-        </p>
+          <p className="demo-muted">Sample details are pre-filled. No payment information is collected or stored.</p>
+        </div>}
+        <div className="demo-total"><div><span>{quantity} x {money(event.ticket_price)}</span><strong>Total amount</strong></div><strong data-testid="ticket-total">{money(total)}</strong></div>
+        {error && <p role="alert" className="demo-error">{error}</p>}
+        {step === 'tickets' ? <button type="button" className="demo-primary" disabled={invalid || loading} onClick={() => {setStep('payment');setError('')}}>Continue to demo payment <ArrowRight size={20}/></button> : <>
+          <button type="button" className="demo-primary" disabled={invalid || loading} onClick={confirm}>{loading ? 'Completing demo booking...' : 'Confirm booking — demo payment'} {loading ? <LoaderCircle className="demo-spin" size={20}/> : <ArrowRight size={20}/>}</button>
+          <button type="button" className="demo-back" disabled={loading} onClick={() => {setStep('tickets');setError('')}}><ArrowLeft size={16}/> Back to tickets</button>
+        </>}
+        <p className="demo-footer"><ShieldCheck size={16}/> Simulation only · No money will be charged</p>
       </section>
     </div>
   )

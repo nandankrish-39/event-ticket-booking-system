@@ -72,6 +72,7 @@ describe('BookingDialog', () => {
       name: /increase quantity/i
     }))
 
+    fireEvent.click(screen.getByRole('button', { name: /continue to demo payment/i }))
     fireEvent.click(screen.getByRole('button', {
       name: /confirm booking/i
     }))
@@ -88,6 +89,7 @@ describe('BookingDialog', () => {
       )
     )
 
+    fireEvent.click(screen.getByRole('button', { name: /continue to demo payment/i }))
     fireEvent.click(screen.getByRole('button', {
       name: /confirm booking/i
     }))
@@ -97,4 +99,26 @@ describe('BookingDialog', () => {
         'textContent', 'Not enough seats available'
       )
   })
+})
+
+// Demo checkout must never create a reservation before explicit confirmation.
+it('opens demo payment without booking and supports fictional card details', () => {
+  const onConfirm = setup()
+  fireEvent.click(screen.getByRole('button', { name: /continue to demo payment/i }))
+  expect(onConfirm).not.toHaveBeenCalled()
+  fireEvent.click(screen.getByRole('radio', { name: /card/i }))
+  expect(screen.getByRole('textbox', { name: 'Sample card' }).readOnly).toBe(true)
+  fireEvent.click(screen.getByRole('button', { name: /back to tickets/i }))
+  expect(screen.getByRole('button', { name: /increase quantity/i })).toBeTruthy()
+  expect(onConfirm).not.toHaveBeenCalled()
+})
+
+it('prevents duplicate submission while a booking is pending', () => {
+  const onConfirm = setup(vi.fn(() => new Promise(() => {})))
+  fireEvent.click(screen.getByRole('button', { name: /continue to demo payment/i }))
+  const submit = screen.getByRole('button', { name: /confirm booking/i })
+  fireEvent.click(submit)
+  fireEvent.click(submit)
+  expect(onConfirm).toHaveBeenCalledTimes(1)
+  expect(submit.disabled).toBe(true)
 })
