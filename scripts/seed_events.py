@@ -1,9 +1,10 @@
+import os
 import sqlite3
 from pathlib import Path
 from contextlib import closing
 from datetime import datetime, timedelta, timezone
 
-database = Path("eventix.db")
+database = Path(os.getenv("EVENTIX_DATABASE", "eventix.db"))
 
 if not database.is_file():
     raise SystemExit("EVENTIX database not found.")
